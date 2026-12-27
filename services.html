@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services & Solutions | Rakesh Shukla</title>
+  <meta name="description" content="Modern web development, responsive frontend engineering, and conversion-focused digital solutions by Rakesh Shukla.">
+  <meta name="author" content="Rakesh Shukla">
+
+  <!-- Instant Inline SVG Favicon + Fallback -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='%234338ca'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='18'>R</text></svg>">
+  <link rel="alternate icon" type="image/png" href="fevicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #fafafa;
+    --card-bg: #ffffff;
+    --card-surface: #f4f6fa;
+    --text: #090e17;
+    --muted: #5e6b7e;
+    --border: #e3e8f0;
+    --primary: #4338ca;
+    --primary-hover: #3730a3;
+    --primary-light: #eef2ff;
+    --accent: #0284c7;
+    --accent-glow: rgba(67, 56, 202, 0.12);
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+    --shadow-prominent: 0 24px 50px -12px rgba(15, 23, 42, 0.12);
+    --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="dark"] {
+    --bg: #07090e;
+    --card-bg: #0e121b;
+    --card-surface: #141a27;
+    --text: #f1f5f9;
+    --muted: #8b99ae;
+    --border: #1e2638;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: rgba(99, 102, 241, 0.14);
+    --accent: #38bdf8;
+    --accent-glow: rgba(99, 102, 241, 0.22);
+    --nav-bg: rgba(14, 18, 27, 0.88);
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --shadow-prominent: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+    --grid-line: rgba(255, 255, 255, 0.025);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font-family: inherit; }
+
+/* Scroll Progress Bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 10001;
+    transition: width 0.08s linear;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -5;
+    overflow: hidden;
+}
+.blob {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.32;
+}
+.blob-one { top: -160px; left: -120px; background: var(--primary); animation: pulseBlob 14s infinite alternate ease-in-out; }
+.blob-two { right: -160px; top: 38%; background: var(--accent); animation: pulseBlob 16s infinite alternate-reverse ease-in-out; }
+@keyframes pulseBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.1); }
+}
+
+.container { width: min(1180px, calc(100% - 44px)); margin: auto; }
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1180px, calc(100% - 32px));
+    height: 66px;
+    padding: 8px 14px 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    box-shadow: var(--shadow-subtle);
+    z-index: 1000;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 1.18rem;
+    letter-spacing: -.04em;
+    flex-shrink: 0;
+}
+.logo svg { flex-shrink: 0; transition: transform 0.25s ease; }
+.logo:hover svg { transform: rotate(-6deg) scale(1.05); }
+.logo span.dot { color: var(--primary); }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+    padding: 8px 13px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--card-surface); }
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-cta {
+    padding: 9px 16px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+.nav-cta:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+.theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.theme-toggle:hover { border-color: var(--primary); transform: scale(1.04); }
+
+.menu-button {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PAGE HEADER */
+.page-header { padding: 145px 0 48px; position: relative; }
+.kicker {
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-family: "Space Mono", monospace;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.page-title {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 800;
+}
+.gradient {
+    background: linear-gradient(110deg, var(--primary), #818cf8, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.page-description {
+    max-width: 640px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: .92rem;
+    box-shadow: 0 10px 28px var(--accent-glow);
+    white-space: nowrap;
+    transition: transform .25s ease, background .25s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: 700;
+    font-size: .92rem;
+    transition: transform .25s ease, border-color .25s ease;
+}
+.btn-secondary:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+/* CTA BOX */
+.cta-section { padding: 80px 0 100px; }
+.cta-box {
+    padding: 60px 48px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-prominent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+.cta-box h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    font-weight: 800;
+}
+.cta-box p { margin-top: 12px; color: var(--muted); font-size: .98rem; max-width: 520px; line-height: 1.7; }
+
+/* FOOTER */
+footer {
+    padding: 56px 0 44px;
+    border-top: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--muted);
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+}
+.footer-brand p { margin-top: 14px; font-size: .9rem; max-width: 340px; line-height: 1.65; }
+.footer-col h4 { font-family: "Manrope", sans-serif; color: var(--text); font-size: .95rem; font-weight: 700; margin-bottom: 14px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: .88rem; }
+.footer-links a:hover { color: var(--primary); }
+.footer-bottom {
+    padding-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: .86rem;
+}
+.socials { display: flex; gap: 10px; }
+.socials a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    color: var(--text);
+}
+.socials a:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-3px); }
+
+/* BACK TO TOP */
+.back-to-top {
+    position: fixed;
+    left: 22px;
+    bottom: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 998;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+/* REVEAL & CURSOR */
+.reveal { opacity: 0; transform: translateY(30px); transition: .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.show { opacity: 1; transform: none; }
+
+.custom-cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--primary);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    transition: width .2s, height .2s, background .2s;
+}
+.custom-cursor.big { width: 46px; height: 46px; background: var(--accent-glow); }
+
+@media(max-width: 820px) {
+    .container { width: calc(100% - 30px); }
+    .navbar { width: calc(100% - 24px); top: 12px; }
+    .menu-button { display: flex; }
+    .nav-cta { display: none; }
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow-prominent);
+    }
+    .nav-links.open { display: flex; }
+    .page-header { padding: 130px 0 38px; }
+    .cta-box { flex-direction: column; align-items: flex-start; padding: 38px 26px; }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .custom-cursor { display: none; }
+}
+
+body.modal-open { overflow: hidden; }
+.services-section { padding-bottom: 90px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card {
+    padding: 34px 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    box-shadow: var(--shadow-subtle);
+    transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .35s ease, border-color .35s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-prominent); border-color: var(--primary); }
+.service-card.featured { border: 1.5px solid var(--primary); }
+.popular-badge {
+    position: absolute; top: -12px; right: 24px; background: var(--primary); color: #ffffff;
+    font-family: "Space Mono", monospace; font-size: .65rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 999px; letter-spacing: .08em; text-transform: uppercase;
+}
+.card-top-meta { display: flex; justify-content: space-between; align-items: center; }
+.service-icon-box {
+    width: 46px; height: 46px; border-radius: 14px; background: var(--primary-light); color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+}
+.service-number { font-family: "Space Mono", monospace; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.service-card h3 { margin-top: 22px; font-family: "Manrope", sans-serif; font-size: 1.35rem; letter-spacing: -.03em; color: var(--text); font-weight: 800; }
+.service-card p { margin-top: 10px; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.service-meta-pills {
+    display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+    background: var(--card-surface); border-radius: 12px; border: 1px solid var(--border);
+    margin-top: 20px; font-size: .82rem; font-weight: 600;
+}
+.service-meta-pills .price { color: var(--primary); font-family: "Space Mono", monospace; font-weight: 700; }
+.service-meta-pills .timeline { color: var(--muted); }
+.service-features {
+    margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+    list-style: none; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;
+}
+.service-features li { font-size: .86rem; color: var(--muted); display: flex; align-items: center; gap: 9px; }
+.feature-check { color: #10b981; flex-shrink: 0; }
+.service-action-wrap { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.service-details-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px;
+    border-radius: 12px; font-size: .86rem; font-weight: 700; color: var(--text);
+    background: var(--card-surface); border: 1px solid var(--border); cursor: pointer; transition: all .2s ease;
+}
+.service-details-btn:hover { border-color: var(--primary); color: var(--primary); }
+.service-card-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px;
+    border-radius: 12px; font-size: .88rem; font-weight: 700; color: var(--primary);
+    background: var(--primary-light); border: 1px solid rgba(67, 56, 202, 0.15); transition: all .2s ease;
+}
+.service-card:hover .service-card-btn { background: var(--primary); color: #ffffff; }
+
+.tech-section { padding: 85px 0; border-top: 1px solid var(--border); background: var(--card-surface); }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 45px; }
+.section-title { font-family: "Manrope", sans-serif; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.07; letter-spacing: -.05em; font-weight: 800; }
+.tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tech-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+    box-shadow: var(--shadow-subtle); transition: transform .3s ease, border-color .3s ease;
+}
+.tech-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+.tech-card-icon {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.tech-card h4 { font-family: "Manrope", sans-serif; font-size: 1.12rem; font-weight: 700; color: var(--text); }
+.tech-card p { margin-top: 6px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+
+.pricing-section { padding: 85px 0; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pricing-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 26px; padding: 38px 30px;
+    box-shadow: var(--shadow-subtle); display: flex; flex-direction: column; transition: transform .35s ease, border-color .35s ease;
+}
+.pricing-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: var(--shadow-prominent); }
+.pricing-card.featured-plan { border: 2px solid var(--primary); position: relative; }
+.pricing-badge {
+    position: absolute; top: -12px; left: 30px; background: var(--primary); color: #ffffff;
+    font-family: "Space Mono", monospace; font-size: .65rem; font-weight: 700; padding: 4px 12px;
+    border-radius: 999px; text-transform: uppercase;
+}
+.pricing-title { font-family: "Manrope", sans-serif; font-size: 1.45rem; font-weight: 800; }
+.pricing-desc { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.pricing-cost { margin: 24px 0; font-family: "Manrope", sans-serif; font-size: 2.3rem; font-weight: 800; letter-spacing: -.05em; color: var(--text); }
+.pricing-cost span { font-size: .9rem; font-family: "DM Sans", sans-serif; font-weight: 500; color: var(--muted); }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; flex-grow: 1; }
+.pricing-features li { font-size: .88rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+
+.features-section { padding: 85px 0; border-top: 1px solid var(--border); background: var(--card-surface); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature-card {
+    padding: 32px 28px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 22px;
+    box-shadow: var(--shadow-subtle); transition: transform .3s ease, border-color .3s ease;
+}
+.feature-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+.feature-icon-box {
+    width: 46px; height: 46px; border-radius: 12px; background: var(--primary-light); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.feature-card h3 { font-family: "Manrope", sans-serif; font-size: 1.25rem; font-weight: 700; }
+.feature-card p { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+/* DETAILS MODAL */
+.details-modal {
+    position: fixed; inset: 0; background: rgba(9, 14, 23, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden;
+    transition: all .3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 9999;
+}
+.details-modal.show { opacity: 1; visibility: visible; }
+.details-modal-box {
+    width: min(650px, 100%); max-height: 88vh; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 28px; box-shadow: var(--shadow-prominent); position: relative; display: flex; flex-direction: column;
+    overflow: hidden; transform: translateY(30px) scale(0.96); transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.details-modal.show .details-modal-box { transform: translateY(0) scale(1); }
+.modal-header-banner { padding: 24px 28px 20px; background: var(--card-surface); border-bottom: 1px solid var(--border); position: relative; }
+.modal-badge-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.modal-tag { font-family: "Space Mono", monospace; font-size: .68rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--primary); color: white; text-transform: uppercase; }
+.modal-price-tag { font-family: "Space Mono", monospace; font-size: .78rem; font-weight: 700; color: var(--primary); }
+.modal-header-banner h2 { font-family: "Manrope", sans-serif; font-size: 1.65rem; letter-spacing: -.03em; color: var(--text); font-weight: 800; padding-right: 40px; }
+.modal-header-banner p { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+.close-details-modal {
+    position: absolute; right: 20px; top: 20px; width: 36px; height: 36px; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--text); border-radius: 12px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; transition: transform .2s ease;
+}
+.close-details-modal:hover { transform: rotate(90deg); }
+.modal-scroll-content { padding: 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.modal-specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.spec-item { background: var(--card-surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px; display: flex; align-items: flex-start; gap: 12px; }
+.spec-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.spec-info small { display: block; font-family: "Space Mono", monospace; font-size: .68rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.spec-info strong { display: block; font-size: .88rem; color: var(--text); margin-top: 2px; }
+.modal-features-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; }
+.modal-features-card h4 { font-family: "Manrope", sans-serif; font-size: .95rem; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.modal-features-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.modal-features-list li { font-size: .84rem; color: var(--muted); display: flex; align-items: center; gap: 9px; }
+.modal-footer-action { padding: 16px 28px; border-top: 1px solid var(--border); background: var(--card-surface); display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.modal-contact-btn {
+    padding: 12px 24px; border-radius: 12px; background: var(--primary); color: white; font-weight: 700;
+    font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 8px 24px var(--accent-glow); transition: transform .2s ease;
+}
+.modal-contact-btn:hover { transform: translateY(-2px); }
+.modal-close-text-btn { background: transparent; border: 1px solid var(--border); padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: .86rem; color: var(--muted); cursor: pointer; }
+
+@media(max-width: 980px) {
+    .services-grid, .pricing-grid, .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 700px) {
+    .services-grid, .pricing-grid, .tech-grid, .features-grid, .modal-specs-grid { grid-template-columns: 1fr; }
+}
+</style></head><body><div class="scroll-progress" id="scrollProgress"></div><div class="background"><div class="blob blob-one"></div><div class="blob blob-two"></div></div><div class="custom-cursor"></div><!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="index.html" class="logo" aria-label="Rakesh Shukla Home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+            <path d="M11 24V12H16.5C18.5 12 19.8 13.1 19.8 14.9C19.8 16.3 18.9 17.3 17.5 17.6L20.2 24H17.4L15 18H13.5V24H11ZM13.5 16H16.2C17 16 17.5 15.5 17.5 14.9C17.5 14.2 17 13.8 16.2 13.8H13.5V16Z" fill="white"/>
+            <circle cx="24.5" cy="22.5" r="2.2" fill="#38bdf8"/>
+        </svg>
+        <span>Rakesh<span class="dot">.</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="https://retools.rakeshshukla.me" target="_blank" rel="noopener noreferrer">reTools ↗</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
+            <svg class="sun-icon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="contact.html" class="nav-cta">Hire Me</a>
+        <button class="menu-button" aria-label="Toggle Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </div>
+</nav>
+<header class="page-header">
+    <div class="container">
+        <div class="kicker">Services & Solutions</div>
+        <h1 class="page-title">
+            Engineered for <span class="gradient">Impact</span>.
+        </h1>
+        <p class="page-description">
+            Transparent, performance-focused web development and UI engineering solutions built to elevate your business conversions.
+        </p>
+    </div>
+</header>
+
+<section class="services-section">
+    <div class="container">
+        <div class="services-grid">
+            <!-- SERVICE 1 -->
+            <div class="service-card reveal">
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                    </div>
+                    <span class="service-number">01 / DESIGN</span>
+                </div>
+                <h3>Custom Web Design</h3>
+                <p>Tailored Figma-to-code layouts built specifically around your brand identity with balanced typography and visual hierarchy.</p>
+                <div class="service-meta-pills">
+                    <span class="price">Starting ₹7,000</span>
+                    <span class="timeline">5 - 7 Days</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Figma UI/UX Mockups & Wireframes</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-First Responsive Layouts</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Design System with CSS Tokens</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service1">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 2 (FEATURED) -->
+            <div class="service-card featured reveal">
+                <span class="popular-badge">Recommended</span>
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <span class="service-number">02 / FRONTEND</span>
+                </div>
+                <h3>Frontend Development</h3>
+                <p>Fast, interactive web applications crafted with semantic HTML5, modern CSS3 animations, and clean modular JavaScript.</p>
+                <div class="service-meta-pills">
+                    <span class="price">Starting ₹11,000</span>
+                    <span class="timeline">7 - 10 Days</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Semantic SEO-Ready Architecture</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Interactive DOM States & Modals</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Zero Unnecessary Bloat Libraries</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service2">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card reveal">
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div>
+                    <span class="service-number">03 / CONVERSION</span>
+                </div>
+                <h3>High-Converting Landing Pages</h3>
+                <p>Single-page marketing funnel sites engineered to turn social and search ad traffic into qualified client inquiries.</p>
+                <div class="service-meta-pills">
+                    <span class="price">Starting ₹5,000</span>
+                    <span class="timeline">3 - 5 Days</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Conversion-Focused Hero Architecture</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Load Time Under 1.5 Seconds</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Direct WhatsApp / Telegram Triggers</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service3">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card reveal">
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    </div>
+                    <span class="service-number">04 / REDESIGN</span>
+                </div>
+                <h3>Website Revamp & Redesign</h3>
+                <p>Upgrading sluggish, outdated legacy templates into contemporary, responsive, and aesthetically polished platforms.</p>
+                <div class="service-meta-pills">
+                    <span class="price">Starting ₹12,000</span>
+                    <span class="timeline">6 - 8 Days</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Core Web Vitals Speed Acceleration</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Modern Glassmorphism & UI Aesthetics</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Flawless Mobile Touch Ergonomics</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service4">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card reveal">
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <span class="service-number">05 / INTEGRATION</span>
+                </div>
+                <h3>Bot & Webhook Integrations</h3>
+                <p>Connecting frontend forms with Telegram bots, automated email responders, and secure anti-spam mechanisms.</p>
+                <div class="service-meta-pills">
+                    <span class="price">Starting ₹9,000</span>
+                    <span class="timeline">4 - 6 Days</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Direct Telegram Bot Alert Delivery</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Google reCAPTCHA v2 Anti-Bot Guard</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> EmailJS Verified OTP Dispatching</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service5">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="service-card reveal">
+                <div class="card-top-meta">
+                    <div class="service-icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </div>
+                    <span class="service-number">06 / SUPPORT</span>
+                </div>
+                <h3>Technical Maintenance Retainer</h3>
+                <p>Continuous bug fixes, UI adjustments, uptime monitoring, and speed tune-ups for deployed web properties.</p>
+                <div class="service-meta-pills">
+                    <span class="price">₹6,500 / Month</span>
+                    <span class="timeline">Priority Support</span>
+                </div>
+                <ul class="service-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast Code Tweaks & Layout Updates</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> DNS & SSL Certificate Renewal Health</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Continuous Browser Compatibility Checks</li>
+                </ul>
+                <div class="service-action-wrap">
+                    <button class="service-details-btn" data-service="service6">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Inspect Specifications
+                    </button>
+                    <a href="contact.html" class="service-card-btn">Inquire This Service →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH MATRIX -->
+<section class="tech-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Core Tech Stack</div>
+                <h2 class="section-title">
+                    Built with modern <span class="gradient">standards</span>.
+                </h2>
+            </div>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card reveal">
+                <div class="tech-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </div>
+                <h4>Semantic HTML5</h4>
+                <p>Standard-compliant document structure optimizing organic search rank and accessibility.</p>
+            </div>
+
+            <div class="tech-card reveal">
+                <div class="tech-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                </div>
+                <h4>Modern CSS Grid & Flex</h4>
+                <p>Responsive fluid clamping preventing unexpected layout shifts on smaller devices.</p>
+            </div>
+
+            <div class="tech-card reveal">
+                <div class="tech-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <h4>Vanilla JavaScript ES6+</h4>
+                <p>Snappy DOM manipulation, async promise workflows, and zero bulky framework overhead.</p>
+            </div>
+
+            <div class="tech-card reveal">
+                <div class="tech-card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+                </div>
+                <h4>Free CDN Deployment</h4>
+                <p>Fast global server deployments on Netlify & Vercel with free lifetime SSL protection.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="pricing-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Engagement Models</div>
+                <h2 class="section-title">
+                    Transparent, milestone-based <span class="gradient">pricing</span>.
+                </h2>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card reveal">
+                <h3 class="pricing-title">Sprint Landing</h3>
+                <p class="pricing-desc">Ideal for small businesses or product launches needing an immediate conversion presence.</p>
+                <div class="pricing-cost">₹7,000 <span>/ project</span></div>
+                <ul class="pricing-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Single high-converting page</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom responsive UI layout</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Telegram & WhatsApp lead routing</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 3 - 5 business days delivery</li>
+                </ul>
+                <a href="contact.html" class="service-card-btn">Select Sprint Package →</a>
+            </div>
+
+            <div class="pricing-card featured-plan reveal">
+                <span class="pricing-badge">Recommended</span>
+                <h3 class="pricing-title">Complete Website</h3>
+                <p class="pricing-desc">Comprehensive multi-page brand website with speed audits and custom domain DNS configuration.</p>
+                <div class="pricing-cost">₹12,000 <span>/ project</span></div>
+                <ul class="pricing-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 5 custom-designed pages</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Free lifetime hosting on Vercel/Netlify</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> reCAPTCHA v2 bot protection</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 7 - 10 business days delivery</li>
+                </ul>
+                <a href="contact.html" class="btn-primary" style="width:100%; justify-content:center;">Select Complete Build →</a>
+            </div>
+
+            <div class="pricing-card reveal">
+                <h3 class="pricing-title">Ongoing Retainer</h3>
+                <p class="pricing-desc">Dedicated engineering maintenance for keeping your web assets updated, fast, and bug-free.</p>
+                <div class="pricing-cost">₹6,500 <span>/ month</span></div>
+                <ul class="pricing-features">
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Regular code tweaks & UI updates</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Continuous performance monitoring</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Security checks & DNS renewal watch</li>
+                    <li><svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority direct Telegram support</li>
+                </ul>
+                <a href="contact.html" class="service-card-btn">Select Support Retainer →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUALITY ASSURANCES -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Quality Benchmark</div>
+                <h2 class="section-title">
+                    The engineering <span class="gradient">promise</span>.
+                </h2>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h3>Punctual Delivery</h3>
+                <p>Every phase is scoped accurately and shipped on agreed milestone schedules without quality compromises.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </div>
+                <h3>Maintainable Source Code</h3>
+                <p>Clean semantic code that any future developer can easily read, modify, and extend without confusion.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <h3>Direct Communication</h3>
+                <p>No account managers or middle-men. You collaborate directly with the developer writing your codebase.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box reveal">
+            <div>
+                <div class="kicker">Ready to Launch?</div>
+                <h2>Let's build your next <br><span class="gradient">web experience</span>.</h2>
+                <p>
+                    Have a concept ready or looking to revamp an existing platform? Connect directly to review specifications.
+                </p>
+            </div>
+            <a href="contact.html" class="btn-primary">
+                Inquire For Project
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<!-- SERVICE DETAILS POPUP MODAL -->
+<div class="details-modal" id="detailsModal">
+    <div class="details-modal-box">
+        <button class="close-details-modal" id="closeDetailsModal" aria-label="Close modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        
+        <div class="modal-header-banner">
+            <div class="modal-badge-row">
+                <span class="modal-tag" id="modalCategory">Frontend</span>
+                <span class="modal-price-tag" id="modalPrice">₹11,000</span>
+            </div>
+            <h2 id="modalTitle">Frontend Development</h2>
+            <p id="modalDesc">Comprehensive specifications for this service package.</p>
+        </div>
+
+        <div class="modal-scroll-content">
+            <div class="modal-specs-grid">
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Deliverable Type</small>
+                        <strong id="modalWebType">Custom Interactive UI</strong>
+                    </div>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Scope / Pages</small>
+                        <strong id="modalPages">Up to 5 Full Pages</strong>
+                    </div>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Technical Warranty</small>
+                        <strong id="modalMaintenance">1 Month (Bug-free support)</strong>
+                    </div>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Cloud Setup</small>
+                        <strong id="modalHosting">Free Netlify/Vercel + DNS Attach</strong>
+                    </div>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Estimated Timeline</small>
+                        <strong id="modalTimeline">7 - 10 Business Days</strong>
+                    </div>
+                </div>
+
+                <div class="spec-item">
+                    <div class="spec-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <div class="spec-info">
+                        <small>Code Stack</small>
+                        <strong id="modalTechStack">HTML5, CSS3, Vanilla JS</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-features-card">
+                <h4>Package Inclusions:</h4>
+                <ul class="modal-features-list" id="modalFeaturesList"></ul>
+            </div>
+        </div>
+
+        <div class="modal-footer-action">
+            <button class="modal-close-text-btn" id="modalCloseBtn">Close</button>
+            <a href="contact.html" class="modal-contact-btn">
+                Inquire For This Package →
+            </a>
+        </div>
+    </div>
+</div>
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" aria-label="Rakesh Shukla Home">
+                    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+                        <path d="M11 24V12H16.5C18.5 12 19.8 13.1 19.8 14.9C19.8 16.3 18.9 17.3 17.5 17.6L20.2 24H17.4L15 18H13.5V24H11ZM13.5 16H16.2C17 16 17.5 15.5 17.5 14.9C17.5 14.2 17 13.8 16.2 13.8H13.5V16Z" fill="white"/>
+                        <circle cx="24.5" cy="22.5" r="2.2" fill="#38bdf8"/>
+                    </svg>
+                    <span>Rakesh<span class="dot">.</span></span>
+                </a>
+                <p>Independent Web Designer & Frontend Engineer building fast, responsive, and conversion-focused digital experiences.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Products & Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="https://retools.rakeshshukla.me" target="_blank" rel="noopener noreferrer">reTools Web Utilities</a></li>
+                    <li><a href="https://rakesh-ai.vercel.app" target="_blank" rel="noopener noreferrer">Rakesh AI</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                © 2026 Rakesh Shukla. Engineered with semantic standards.
+            </div>
+            <div class="socials">
+                <a href="https://github.com/Rakesh-Shukla0" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/rakesh-shukla0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer><script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Theme Mode Switch
+    const themeBtn = document.getElementById("themeToggle");
+    const sunIcon = document.querySelector(".sun-icon");
+    const moonIcon = document.querySelector(".moon-icon");
+    const savedTheme = localStorage.getItem("theme");
+
+    function setTheme(dark) {
+        if (dark) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            if (sunIcon) sunIcon.style.display = "block";
+            if (moonIcon) moonIcon.style.display = "none";
+        } else {
+            document.documentElement.removeAttribute("data-theme");
+            if (sunIcon) sunIcon.style.display = "none";
+            if (moonIcon) moonIcon.style.display = "block";
+        }
+    }
+
+    if (savedTheme === "dark") setTheme(true);
+
+    if (themeBtn) {
+        themeBtn.addEventListener("click", function() {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            setTheme(!isDark);
+            localStorage.setItem("theme", !isDark ? "dark" : "light");
+        });
+    }
+
+    // Mobile Navbar
+    const menuBtn = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", function() {
+            navLinks.classList.toggle("open");
+        });
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("open");
+            });
+        });
+    }
+
+    // Scroll Progress & Back to Top
+    const progressBar = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", function() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+            progressBar.style.width = ((scrollTop / docHeight) * 100) + "%";
+        }
+        if (backToTop) {
+            if (scrollTop > 400) backToTop.classList.add("visible");
+            else backToTop.classList.remove("visible");
+        }
+    }, { passive: true });
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Custom Cursor
+    const cursor = document.querySelector(".custom-cursor");
+    if (cursor && window.matchMedia("(pointer:fine)").matches) {
+        document.addEventListener("mousemove", function(e) {
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+        });
+
+        document.querySelectorAll("a, button, .input-field, .faq-question").forEach(function(el) {
+            el.addEventListener("mouseenter", () => cursor.classList.add("big"));
+            el.addEventListener("mouseleave", () => cursor.classList.remove("big"));
+        });
+    }
+});
+
+const servicesDatabase = {
+    service1: {
+        category: "01 / DESIGN",
+        title: "Custom Web Design",
+        price: "Starting ₹7,000",
+        desc: "High-end bespoke visual design crafted in Figma and transformed into responsive pixel-perfect HTML/CSS structures.",
+        webType: "Brand Identity, Portfolio & Corporate UI",
+        pages: "3 - 5 Unique Layout Pages",
+        maintenance: "1 Month Free Revisions & Bug Fixes",
+        hosting: "Free Hosting on Netlify/Vercel + Custom Domain DNS Setup",
+        timeline: "5 - 7 Business Days",
+        techStack: "Figma, Modern CSS3, Fluid Clamping, SVG",
+        deliverables: [
+            "Figma component wireframes & responsive designs",
+            "Full mobile, tablet and desktop fluid layouts",
+            "CSS design token system (variables, typography scale)",
+            "Optimized SVG iconography & high-res image compression",
+            "100% W3C valid, clean semantic HTML5 markup",
+            "Free deployment setup on Netlify / Vercel with SSL"
+        ]
+    },
+    service2: {
+        category: "02 / FRONTEND",
+        title: "Frontend Development",
+        price: "Starting ₹11,000",
+        desc: "Super fast, interactive web applications crafted with semantic HTML5, modern CSS3 animations, and clean modular JavaScript.",
+        webType: "Interactive Web App / Multi-Page Business Site",
+        pages: "Up to 5 - 7 Full Functional Pages",
+        maintenance: "2 Months Free Technical Support & Maintenance",
+        hosting: "100% Free Lifetime Hosting on Vercel / Netlify",
+        timeline: "7 - 10 Business Days",
+        techStack: "Semantic HTML5, CSS3, Vanilla JS ES6+, Git",
+        deliverables: [
+            "Ultra-smooth page load speeds (95+ Google Lighthouse score)",
+            "Dynamic state management & custom interactive modals",
+            "Zero bulky JavaScript libraries or unnecessary dependencies",
+            "Custom domain DNS configuration (Godaddy, Namecheap, etc.)",
+            "Free SSL encryption certificate included forever",
+            "Cross-browser testing across Chrome, Safari, Edge and Firefox"
+        ]
+    },
+    service3: {
+        category: "03 / CONVERSION",
+        title: "High-Converting Landing Pages",
+        price: "Starting ₹5,000",
+        desc: "Single-page marketing funnel sites engineered to turn ad traffic into real inquiries, sales and qualified leads.",
+        webType: "High-Velocity Marketing Funnel / Product Showcase",
+        pages: "1 Single Deep-Scroll Page (5-7 Sections)",
+        maintenance: "1 Month Free Speed & Form Audits",
+        hosting: "Free Cloud Deployment (Vercel / Netlify / GitHub)",
+        timeline: "3 - 5 Business Days",
+        techStack: "HTML5, Glassmorphism CSS, JS, EmailJS Integration",
+        deliverables: [
+            "High-impact Hero section designed for maximum click-through",
+            "Load time under 1.5 seconds worldwide on CDN",
+            "Functional EmailJS / WhatsApp direct inquiry triggers",
+            "Google reCAPTCHA v2 bot and spam defense integrated",
+            "Custom domain attachment with zero hosting renewal cost",
+            "OpenGraph social preview metadata for WhatsApp & Facebook"
+        ]
+    },
+    service4: {
+        category: "04 / REDESIGN",
+        title: "Website Revamp & Redesign",
+        price: "Starting ₹12,000",
+        desc: "Upgrading sluggish, outdated legacy templates into contemporary, responsive and aesthetically polished platforms.",
+        webType: "Modernization of Existing Business / Corporate Websites",
+        pages: "Same as existing (Up to 8 Pages Redesigned)",
+        maintenance: "2 Months Free Performance & Bug Support",
+        hosting: "Server migration to Free Netlify/Vercel included",
+        timeline: "6 - 8 Business Days",
+        techStack: "Modern UI/UX, CSS Grid, Clean ES6+, Asset CDN",
+        deliverables: [
+            "Complete visual overhaul with modern glassmorphism & gradients",
+            "Elimination of slow bloated legacy code and obsolete plugins",
+            "Core Web Vitals acceleration (LCP, FID, CLS optimized)",
+            "Flawless touch ergonomics for mobile and tablet visitors",
+            "Zero downtime seamless migration to fast free cloud servers",
+            "Full backup of legacy site and DNS transfer assistance"
+        ]
+    },
+    service5: {
+        category: "05 / CLOUD",
+        title: "Bot & Webhook Integrations",
+        price: "Starting ₹9,000",
+        desc: "Integrating modern cloud features, persistent database storage, and secure spam-protected lead notification pipelines.",
+        webType: "Dynamic Cloud-Backed Web Platform",
+        pages: "Integration into Any Number of Existing Pages",
+        maintenance: "1.5 Months Free API & Security Support",
+        hosting: "Free Cloud Hosting + Serverless Functions",
+        timeline: "4 - 6 Business Days",
+        techStack: "REST APIs, Telegram Webhooks, EmailJS, JS",
+        deliverables: [
+            "Persistent session management and user profile logic",
+            "Real-time contact inquiry forwarding directly to Telegram bot",
+            "Spam filtering with Google reCAPTCHA protection",
+            "Netlify serverless functions or cloud webhook integrations",
+            "Environment variable security (API keys hidden from public view)",
+            "Complete testing documentation and verification"
+        ]
+    },
+    service6: {
+        category: "06 / SUPPORT",
+        title: "Technical Maintenance Retainer",
+        price: "₹6,500 / Month",
+        desc: "Continuous bug fixes, design enhancements, uptime monitoring, and security adjustments for live web apps.",
+        webType: "Any Live Web Application or Business Portal",
+        pages: "All Pages Covered Under Retainer",
+        maintenance: "Continuous 24/7 Priority Support",
+        hosting: "Hosting Uptime Monitoring & Domain SSL Renewal Watch",
+        timeline: "Instant Turnaround (< 24 Hours per request)",
+        techStack: "Full Frontend Stack & Cloud DNS Tools",
+        deliverables: [
+            "Regular content, text, image and banner updates on demand",
+            "Periodic speed audits and CSS/JS code minification",
+            "Domain expiration warnings & free SSL certificate renewal verification",
+            "Immediate bug fixing if external APIs change or break",
+            "Monthly performance & uptime status report",
+            "Direct priority WhatsApp & Phone communication"
+        ]
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    const detailsModal = document.getElementById("detailsModal");
+    const closeDetailsModal = document.getElementById("closeDetailsModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function openServiceDetails(serviceKey) {
+        const data = servicesDatabase[serviceKey];
+        if (!data) return;
+
+        document.getElementById("modalCategory").textContent = data.category;
+        document.getElementById("modalPrice").textContent = data.price;
+        document.getElementById("modalTitle").textContent = data.title;
+        document.getElementById("modalDesc").textContent = data.desc;
+        document.getElementById("modalWebType").textContent = data.webType;
+        document.getElementById("modalPages").textContent = data.pages;
+        document.getElementById("modalMaintenance").textContent = data.maintenance;
+        document.getElementById("modalHosting").textContent = data.hosting;
+        document.getElementById("modalTimeline").textContent = data.timeline;
+        document.getElementById("modalTechStack").textContent = data.techStack;
+
+        const list = document.getElementById("modalFeaturesList");
+        list.innerHTML = "";
+        data.deliverables.forEach(item => {
+            const li = document.createElement("li");
+            li.innerHTML = `<svg class="feature-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> ${item}`;
+            list.appendChild(li);
+        });
+
+        detailsModal.classList.add("show");
+        document.body.classList.add("modal-open");
+    }
+
+    function closeServiceDetails() {
+        detailsModal.classList.remove("show");
+        document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll(".service-details-btn").forEach(btn => {
+        btn.addEventListener("click", function(e) {
+            e.preventDefault();
+            openServiceDetails(this.getAttribute("data-service"));
+        });
+    });
+
+    if (closeDetailsModal) closeDetailsModal.addEventListener("click", closeServiceDetails);
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeServiceDetails);
+    if (detailsModal) {
+        detailsModal.addEventListener("click", function(e) {
+            if (e.target === detailsModal) closeServiceDetails();
+        });
+    }
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && detailsModal.classList.contains("show")) closeServiceDetails();
+    });
+});
+</script></body></html>

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Works & Case Studies | Rakesh Shukla</title>
+  <meta name="description" content="Explore production web applications, browser utility suites like reTools, and frontend systems engineered by Rakesh Shukla.">
+  <meta name="author" content="Rakesh Shukla">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='9' fill='%234338ca'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='18'>R</text></svg>">
+  <link rel="alternate icon" type="image/png" href="fevicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+    --bg: #fafafa;
+    --card-bg: #ffffff;
+    --card-surface: #f4f6fa;
+    --text: #090e17;
+    --muted: #5e6b7e;
+    --border: #e3e8f0;
+    --primary: #4338ca;
+    --primary-hover: #3730a3;
+    --primary-light: #eef2ff;
+    --accent: #0284c7;
+    --accent-glow: rgba(67, 56, 202, 0.12);
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
+    --shadow-prominent: 0 24px 50px -12px rgba(15, 23, 42, 0.12);
+    --grid-line: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="dark"] {
+    --bg: #07090e;
+    --card-bg: #0e121b;
+    --card-surface: #141a27;
+    --text: #f1f5f9;
+    --muted: #8b99ae;
+    --border: #1e2638;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: rgba(99, 102, 241, 0.14);
+    --accent: #38bdf8;
+    --accent-glow: rgba(99, 102, 241, 0.22);
+    --nav-bg: rgba(14, 18, 27, 0.88);
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --shadow-prominent: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+    --grid-line: rgba(255, 255, 255, 0.025);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 10001;
+    transition: width 0.08s linear;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -5;
+    overflow: hidden;
+}
+.blob {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.32;
+}
+.blob-one { top: -160px; left: -120px; background: var(--primary); animation: pulseBlob 14s infinite alternate ease-in-out; }
+.blob-two { right: -160px; top: 38%; background: var(--accent); animation: pulseBlob 16s infinite alternate-reverse ease-in-out; }
+@keyframes pulseBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.1); }
+}
+
+.container { width: min(1180px, calc(100% - 44px)); margin: auto; }
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1180px, calc(100% - 32px));
+    height: 66px;
+    padding: 8px 14px 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    box-shadow: var(--shadow-subtle);
+    z-index: 1000;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 1.18rem;
+    letter-spacing: -.04em;
+    flex-shrink: 0;
+}
+.logo svg { flex-shrink: 0; transition: transform 0.25s ease; }
+.logo:hover svg { transform: rotate(-6deg) scale(1.05); }
+.logo span.dot { color: var(--primary); }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+    padding: 8px 13px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--card-surface); }
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-cta {
+    padding: 9px 16px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: .84rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+.nav-cta:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+.theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.theme-toggle:hover { border-color: var(--primary); transform: scale(1.04); }
+
+.menu-button {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-header { padding: 145px 0 42px; position: relative; }
+.kicker {
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-family: "Space Mono", monospace;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.page-title {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 800;
+}
+.gradient {
+    background: linear-gradient(110deg, var(--primary), #818cf8, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.page-description {
+    max-width: 640px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: .92rem;
+    box-shadow: 0 10px 28px var(--accent-glow);
+    white-space: nowrap;
+    transition: transform .25s ease, background .25s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+/* CTA BOX */
+.cta-section { padding: 80px 0 100px; }
+.cta-box {
+    padding: 60px 48px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-prominent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+.cta-box h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    font-weight: 800;
+}
+.cta-box p { margin-top: 12px; color: var(--muted); font-size: .98rem; max-width: 520px; line-height: 1.7; }
+
+/* FOOTER */
+footer {
+    padding: 56px 0 44px;
+    border-top: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--muted);
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+}
+.footer-brand p { margin-top: 14px; font-size: .9rem; max-width: 340px; line-height: 1.65; }
+.footer-col h4 { font-family: "Manrope", sans-serif; color: var(--text); font-size: .95rem; font-weight: 700; margin-bottom: 14px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: .88rem; }
+.footer-links a:hover { color: var(--primary); }
+.footer-bottom {
+    padding-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: .86rem;
+}
+.socials { display: flex; gap: 10px; }
+.socials a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    color: var(--text);
+}
+.socials a:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-3px); }
+
+.back-to-top {
+    position: fixed;
+    left: 22px;
+    bottom: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 998;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.show { opacity: 1; transform: none; }
+
+.custom-cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--primary);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    transition: width .2s, height .2s, background .2s;
+}
+.custom-cursor.big { width: 46px; height: 46px; background: var(--accent-glow); }
+
+@media(max-width: 820px) {
+    .container { width: calc(100% - 30px); }
+    .navbar { width: calc(100% - 24px); top: 12px; }
+    .menu-button { display: flex; }
+    .nav-cta { display: none; }
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow-prominent);
+    }
+    .nav-links.open { display: flex; }
+    .page-header { padding: 130px 0 36px; }
+    .cta-box { flex-direction: column; align-items: flex-start; padding: 38px 26px; }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .custom-cursor { display: none; }
+}
+
+/* =====================================================
+   ULTRA-MODERN BROWSER SHOWCASE & BENTO CARDS
+===================================================== */
+.filter-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 44px;
+}
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--muted);
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.projects-section { padding-bottom: 90px; }
+
+/* Spotlight Featured Card (reTools) */
+.spotlight-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    padding: 28px;
+    box-shadow: var(--shadow-prominent);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: center;
+    margin-bottom: 36px;
+    transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), border-color .3s ease;
+}
+.spotlight-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+}
+
+/* Bento Grid for Remaining Projects */
+.bento-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.modern-project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .4s ease, border-color .3s ease;
+}
+.modern-project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-prominent);
+}
+
+/* Interactive Browser Window Mockup Frame */
+.browser-mockup {
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease;
+}
+.spotlight-card:hover .browser-mockup,
+.modern-project-card:hover .browser-mockup {
+    transform: scale(1.015);
+}
+
+.browser-topbar {
+    height: 38px;
+    padding: 0 14px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.browser-dots { display: flex; gap: 6px; }
+.browser-dots span { width: 9px; height: 9px; border-radius: 50%; }
+.browser-dots span:nth-child(1) { background: #ef4444; }
+.browser-dots span:nth-child(2) { background: #f59e0b; }
+.browser-dots span:nth-child(3) { background: #10b981; }
+
+.browser-url-pill {
+    flex: 1;
+    max-width: 260px;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    font-family: "Space Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.browser-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+
+/* Interactive UI Canvas inside Browser Window */
+.browser-viewport {
+    position: relative;
+    padding: 22px;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+.spotlight-card .browser-viewport {
+    min-height: 300px;
+    padding: 26px;
+}
+
+/* Screenshot overlay when image exists */
+.viewport-screenshot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.16;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+    pointer-events: none;
+}
+.modern-project-card:hover .viewport-screenshot,
+.spotlight-card:hover .viewport-screenshot {
+    opacity: 0.28;
+    transform: scale(1.04);
+}
+
+/* Theme Gradients for each project's live UI mockup */
+.vp-retools { background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.22), transparent 65%), linear-gradient(145deg, #0b1020 0%, #151c36 100%); color: #f8fafc; }
+.vp-taunet { background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.24), transparent 65%), linear-gradient(145deg, #091322 0%, #0f233c 100%); color: #f8fafc; }
+.vp-ai { background: radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.28), transparent 65%), linear-gradient(145deg, #100c24 0%, #1e1642 100%); color: #f8fafc; }
+.vp-suvichar { background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), transparent 65%), linear-gradient(145deg, #1a1410 0%, #2b2118 100%); color: #fef3c7; }
+.vp-prompt { background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.22), transparent 65%), linear-gradient(145deg, #091a16 0%, #102e26 100%); color: #ecfdf5; }
+
+/* Mini UI Widgets inside Mockups */
+.ui-mock-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ui-mock-brand {
+    font-family: "Manrope", sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.03em;
+}
+.ui-mock-pill {
+    font-family: "Space Mono", monospace;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+}
+.ui-mock-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+.ui-mini-tile {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px;
+    backdrop-filter: blur(8px);
+}
+.ui-mini-tile strong { display: block; font-size: 0.82rem; font-weight: 700; }
+.ui-mini-tile span { display: block; font-size: 0.7rem; opacity: 0.75; margin-top: 2px; }
+
+.ui-chat-bubble {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-top: 14px;
+}
+.ui-chat-bubble.ai-reply {
+    background: rgba(99, 102, 241, 0.25);
+    border-color: rgba(129, 140, 248, 0.35);
+    margin-top: 8px;
+}
+
+.ui-quote-box {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid #f59e0b;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 0.86rem;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+/* Card Text Body */
+.card-body {
+    padding: 22px 6px 4px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.spotlight-card .card-body {
+    padding: 8px;
+}
+.project-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.project-index {
+    font-family: "Space Mono", monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.project-status-chip {
+    font-family: "Space Mono", monospace;
+    font-size: 0.68rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+.card-body h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+.spotlight-card .card-body h3 {
+    font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+}
+.card-body p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.68;
+    flex-grow: 1;
+}
+
+.highlights-list {
+    margin-top: 16px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.highlights-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+.highlights-list svg { color: #10b981; flex-shrink: 0; }
+
+.tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+.tag-chip {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--card-surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.card-actions-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.launch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.launch-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+.domain-label {
+    font-family: "Space Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+/* Process Section */
+.process-section {
+    padding: 85px 0 95px;
+    border-top: 1px solid var(--border);
+    background: var(--card-surface);
+}
+.section-head { margin-bottom: 45px; }
+.section-title {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -.05em;
+    font-weight: 800;
+}
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.process-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow-subtle);
+    transition: transform .3s ease, border-color .3s ease;
+}
+.process-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+.process-step { font-family: "Space Mono", monospace; font-size: .75rem; color: var(--primary); font-weight: 700; }
+.process-card h3 { margin-top: 16px; font-family: "Manrope", sans-serif; font-size: 1.2rem; font-weight: 700; }
+.process-card p { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+@media(max-width: 960px) {
+    .spotlight-card { grid-template-columns: 1fr; }
+    .bento-projects-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 700px) {
+    .process-grid { grid-template-columns: 1fr; }
+    .ui-mock-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="background"><div class="blob blob-one"></div><div class="blob blob-two"></div></div>
+<div class="custom-cursor"></div>
+
+<nav class="navbar">
+    <a href="index.html" class="logo" aria-label="Rakesh Shukla Home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+            <path d="M11 24V12H16.5C18.5 12 19.8 13.1 19.8 14.9C19.8 16.3 18.9 17.3 17.5 17.6L20.2 24H17.4L15 18H13.5V24H11ZM13.5 16H16.2C17 16 17.5 15.5 17.5 14.9C17.5 14.2 17 13.8 16.2 13.8H13.5V16Z" fill="white"/>
+            <circle cx="24.5" cy="22.5" r="2.2" fill="#38bdf8"/>
+        </svg>
+        <span>Rakesh<span class="dot">.</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="https://retools.rakeshshukla.me" target="_blank" rel="noopener noreferrer">reTools ↗</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
+            <svg class="sun-icon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="contact.html" class="nav-cta">Hire Me</a>
+        <button class="menu-button" aria-label="Toggle Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <div class="kicker">Case Studies & Live Deployments</div>
+        <h1 class="page-title">
+            Selected <span class="gradient">Engineering Work</span>.
+        </h1>
+        <p class="page-description">
+            Production web applications, privacy-first browser utilities, and high-converting interfaces engineered with semantic code and zero bloat.
+        </p>
+    </div>
+</header>
+
+<section class="projects-section">
+    <div class="container">
+
+        <!-- FILTER BAR -->
+        <div class="filter-controls-row reveal">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Projects (5)</button>
+                <button class="filter-btn" data-filter="tools">Browser Utilities</button>
+                <button class="filter-btn" data-filter="platform">Web Platforms</button>
+                <button class="filter-btn" data-filter="ai">AI Applications</button>
+                <button class="filter-btn" data-filter="ui">Content & UI</button>
+            </div>
+        </div>
+
+        <!-- SPOTLIGHT FEATURED PROJECT: RETOOLS -->
+        <article class="spotlight-card project-item reveal" data-category="tools">
+            <div class="browser-mockup">
+                <div class="browser-topbar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <div class="browser-url-pill"><span class="browser-live-dot"></span>retools.rakeshshukla.me</div>
+                    <span style="font-family:'Space Mono',monospace; font-size:0.64rem; color:var(--muted);">100% LOCAL</span>
+                </div>
+                <div class="browser-viewport vp-retools">
+                    <img src="retools.png" alt="reTools Preview" class="viewport-screenshot" onerror="this.style.display='none'">
+                    <div class="ui-mock-header">
+                        <span class="ui-mock-brand">reTools<span style="color:#38bdf8;">.</span></span>
+                        <span class="ui-mock-pill">Zero Server Upload</span>
+                    </div>
+                    <div class="ui-mock-grid">
+                        <div class="ui-mini-tile">
+                            <strong>Image Resizer</strong>
+                            <span>Instant client-side compression</span>
+                        </div>
+                        <div class="ui-mini-tile">
+                            <strong>PDF Compressor</strong>
+                            <span>Reduce file size in browser</span>
+                        </div>
+                        <div class="ui-mini-tile">
+                            <strong>Resume Maker</strong>
+                            <span>Multi-template live PDF export</span>
+                        </div>
+                        <div class="ui-mini-tile">
+                            <strong>Format Converter</strong>
+                            <span>PNG • JPG • WEBP • PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="project-meta-top">
+                    <span class="project-index">01 / Featured Utility Suite</span>
+                    <span class="project-status-chip">Live Production</span>
+                </div>
+                <h3>reTools — Browser Utility Suite</h3>
+                <p>
+                    Privacy-first web utilities platform offering instant image resizing, PDF compression, format conversion, and a multi-template HTML resume builder—running directly in the user's browser with zero server uploads.
+                </p>
+                <ul class="highlights-list">
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> 100% client-side execution for complete file privacy</li>
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multi-template Resume Maker with live print-to-PDF</li>
+                </ul>
+                <div class="tags-row">
+                    <span class="tag-chip">Client-Side JS</span>
+                    <span class="tag-chip">PDF & Canvas API</span>
+                    <span class="tag-chip">Resume Builder</span>
+                    <span class="tag-chip">Zero Backend</span>
+                </div>
+                <div class="card-actions-footer">
+                    <a href="https://retools.rakeshshukla.me" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                        Launch Live App
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    <span class="domain-label">retools.rakeshshukla.me</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- BENTO GRID FOR OTHER PROJECTS -->
+        <div class="bento-projects-grid">
+
+            <!-- PROJECT 2: TAUNET -->
+            <article class="modern-project-card project-item reveal" data-category="platform">
+                <div class="browser-mockup">
+                    <div class="browser-topbar">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-url-pill"><span class="browser-live-dot"></span>taunet.in</div>
+                        <span style="font-family:'Space Mono',monospace; font-size:0.64rem; color:var(--muted);">WEB HUB</span>
+                    </div>
+                    <div class="browser-viewport vp-taunet">
+                        <img src="taunet.png" alt="Taunet Preview" class="viewport-screenshot" onerror="this.style.display='none'">
+                        <div class="ui-mock-header">
+                            <span class="ui-mock-brand">TAUNET<span style="color:#38bdf8;">.IN</span></span>
+                            <span class="ui-mock-pill">Digital Platform</span>
+                        </div>
+                        <div class="ui-mock-grid">
+                            <div class="ui-mini-tile">
+                                <strong>Fast Edge Delivery</strong>
+                                <span>Sub-second interactive load</span>
+                            </div>
+                            <div class="ui-mini-tile">
+                                <strong>Responsive Architecture</strong>
+                                <span>Fluid desktop & mobile grid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="project-meta-top">
+                        <span class="project-index">02 / Web Platform</span>
+                        <span class="project-status-chip">Live</span>
+                    </div>
+                    <h3>Taunet — Digital Solutions Hub</h3>
+                    <p>
+                        Modern tech platform and digital solutions hub engineered for high reliability, smooth interactivity, and lightweight frontend delivery.
+                    </p>
+                    <div class="tags-row">
+                        <span class="tag-chip">JavaScript</span>
+                        <span class="tag-chip">CSS Grid/Flex</span>
+                        <span class="tag-chip">Performance</span>
+                    </div>
+                    <div class="card-actions-footer">
+                        <a href="https://taunet.in" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                            Visit Live Site
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <span class="domain-label">taunet.in</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 3: RAKESH AI -->
+            <article class="modern-project-card project-item reveal" data-category="ai">
+                <div class="browser-mockup">
+                    <div class="browser-topbar">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-url-pill"><span class="browser-live-dot"></span>rakesh-ai.vercel.app</div>
+                        <span style="font-family:'Space Mono',monospace; font-size:0.64rem; color:var(--muted);">AI CHAT</span>
+                    </div>
+                    <div class="browser-viewport vp-ai">
+                        <img src="RakeshAiWeb.png" alt="Rakesh AI Preview" class="viewport-screenshot" onerror="this.style.display='none'">
+                        <div class="ui-mock-header">
+                            <span class="ui-mock-brand">Rakesh AI</span>
+                            <span class="ui-mock-pill">REST API • Stream</span>
+                        </div>
+                        <div>
+                            <div class="ui-chat-bubble">Generate a responsive landing page layout...</div>
+                            <div class="ui-chat-bubble ai-reply">✓ Semantic HTML5 + CSS Grid structure ready.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="project-meta-top">
+                        <span class="project-index">03 / AI Application</span>
+                        <span class="project-status-chip">Vercel Edge</span>
+                    </div>
+                    <h3>Rakesh AI — Conversational Platform</h3>
+                    <p>
+                        Conversational AI web application utilizing real-time API integrations, formatted response parsing, and responsive dark/light interface states.
+                    </p>
+                    <div class="tags-row">
+                        <span class="tag-chip">Node.js API</span>
+                        <span class="tag-chip">Async JS</span>
+                        <span class="tag-chip">Vercel</span>
+                    </div>
+                    <div class="card-actions-footer">
+                        <a href="https://rakesh-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                            Launch AI App
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <span class="domain-label">rakesh-ai.vercel.app</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 4: DAILY SUVICHAR -->
+            <article class="modern-project-card project-item reveal" data-category="ui">
+                <div class="browser-mockup">
+                    <div class="browser-topbar">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-url-pill"><span class="browser-live-dot"></span>dailysuvichar.netlify.app</div>
+                        <span style="font-family:'Space Mono',monospace; font-size:0.64rem; color:var(--muted);">EDITORIAL</span>
+                    </div>
+                    <div class="browser-viewport vp-suvichar">
+                        <img src="dailysuvichar.png" alt="Daily Suvichar Preview" class="viewport-screenshot" onerror="this.style.display='none'">
+                        <div class="ui-mock-header">
+                            <span class="ui-mock-brand">Daily Suvichar</span>
+                            <span class="ui-mock-pill">1-Click Share</span>
+                        </div>
+                        <div class="ui-quote-box">
+                            “Consistency in small daily improvements builds extraordinary long-term results.”
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="project-meta-top">
+                        <span class="project-index">04 / Content Portal</span>
+                        <span class="project-status-chip">Netlify CDN</span>
+                    </div>
+                    <h3>Daily Suvichar — Editorial Discovery</h3>
+                    <p>
+                        Distraction-free daily inspiration portal focused on clean editorial typography, one-click clipboard sharing, and instant mobile loading.
+                    </p>
+                    <div class="tags-row">
+                        <span class="tag-chip">Editorial UI</span>
+                        <span class="tag-chip">Clipboard API</span>
+                        <span class="tag-chip">Netlify</span>
+                    </div>
+                    <div class="card-actions-footer">
+                        <a href="https://dailysuvichar.netlify.app/" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                            Visit Live Site
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <span class="domain-label">dailysuvichar.netlify.app</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PROJECT 5: PROMPTSASTRA -->
+            <article class="modern-project-card project-item reveal" data-category="platform">
+                <div class="browser-mockup">
+                    <div class="browser-topbar">
+                        <div class="browser-dots"><span></span><span></span><span></span></div>
+                        <div class="browser-url-pill"><span class="browser-live-dot"></span>promptsastra.netlify.app</div>
+                        <span style="font-family:'Space Mono',monospace; font-size:0.64rem; color:var(--muted);">DIRECTORY</span>
+                    </div>
+                    <div class="browser-viewport vp-prompt">
+                        <img src="promptshastra.png" alt="PromptSastra Preview" class="viewport-screenshot" onerror="this.style.display='none'">
+                        <div class="ui-mock-header">
+                            <span class="ui-mock-brand">PromptSastra</span>
+                            <span class="ui-mock-pill">Filter & Copy</span>
+                        </div>
+                        <div class="ui-mock-grid">
+                            <div class="ui-mini-tile">
+                                <strong>Category Search</strong>
+                                <span>Instant tag-based filtering</span>
+                            </div>
+                            <div class="ui-mini-tile">
+                                <strong>Template Copy</strong>
+                                <span>1-click prompt clipboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="project-meta-top">
+                        <span class="project-index">05 / Resource Directory</span>
+                        <span class="project-status-chip">Live</span>
+                    </div>
+                    <h3>PromptSastra — AI Prompt Repository</h3>
+                    <p>
+                        Curated prompt catalog directory featuring multi-category visual filtering, structured prompt cards, and one-click template copy utilities.
+                    </p>
+                    <div class="tags-row">
+                        <span class="tag-chip">Filter Engine</span>
+                        <span class="tag-chip">UI Architecture</span>
+                        <span class="tag-chip">Frontend</span>
+                    </div>
+                    <div class="card-actions-footer">
+                        <a href="https://promptsastra.netlify.app/" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                            Visit Live Site
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                        <span class="domain-label">promptsastra.netlify.app</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORKFLOW SECTION -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="kicker">Engineering Standard</div>
+            <h2 class="section-title">
+                From briefing <span class="gradient">to live server</span>.
+            </h2>
+        </div>
+
+        <div class="process-grid">
+            <div class="process-card reveal">
+                <span class="process-step">STEP 01</span>
+                <h3>Specification</h3>
+                <p>Establishing project scope, primary user objectives, and UI benchmarks before writing any code.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span class="process-step">STEP 02</span>
+                <h3>Visual Prototyping</h3>
+                <p>Creating modern, responsive layouts designed for accessibility and maximum conversion.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span class="process-step">STEP 03</span>
+                <h3>Frontend Code</h3>
+                <p>Building clean semantic HTML, modern CSS, and JavaScript interactions with zero bloat.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span class="process-step">STEP 04</span>
+                <h3>Audit & Release</h3>
+                <p>Running Core Web Vitals checks, responsive device testing, and cloud CDN deployment.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box reveal">
+            <div>
+                <div class="kicker">Start Working</div>
+                <h2>Need a website that performs?</h2>
+                <p>
+                    I am currently open for selective freelance contracts and frontend collaborations. Let's discuss your project timeline.
+                </p>
+            </div>
+            <a href="contact.html" class="btn-primary">
+                Inquire About Availability
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" aria-label="Rakesh Shukla Home">
+                    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+                        <path d="M11 24V12H16.5C18.5 12 19.8 13.1 19.8 14.9C19.8 16.3 18.9 17.3 17.5 17.6L20.2 24H17.4L15 18H13.5V24H11ZM13.5 16H16.2C17 16 17.5 15.5 17.5 14.9C17.5 14.2 17 13.8 16.2 13.8H13.5V16Z" fill="white"/>
+                        <circle cx="24.5" cy="22.5" r="2.2" fill="#38bdf8"/>
+                    </svg>
+                    <span>Rakesh<span class="dot">.</span></span>
+                </a>
+                <p>Independent Web Designer & Frontend Engineer building fast, responsive, and conversion-focused digital experiences.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Products & Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="https://retools.rakeshshukla.me" target="_blank" rel="noopener noreferrer">reTools Web Utilities</a></li>
+                    <li><a href="https://rakesh-ai.vercel.app" target="_blank" rel="noopener noreferrer">Rakesh AI</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                © 2026 Rakesh Shukla. Engineered with semantic standards.
+            </div>
+            <div class="socials">
+                <a href="https://github.com/Rakesh-Shukla0" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/rakesh-shukla0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+    const themeBtn = document.getElementById("themeToggle");
+    const sunIcon = document.querySelector(".sun-icon");
+    const moonIcon = document.querySelector(".moon-icon");
+    const savedTheme = localStorage.getItem("theme");
+
+    function setTheme(dark) {
+        if (dark) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            if (sunIcon) sunIcon.style.display = "block";
+            if (moonIcon) moonIcon.style.display = "none";
+        } else {
+            document.documentElement.removeAttribute("data-theme");
+            if (sunIcon) sunIcon.style.display = "none";
+            if (moonIcon) moonIcon.style.display = "block";
+        }
+    }
+
+    if (savedTheme === "dark") setTheme(true);
+
+    if (themeBtn) {
+        themeBtn.addEventListener("click", function() {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            setTheme(!isDark);
+            localStorage.setItem("theme", !isDark ? "dark" : "light");
+        });
+    }
+
+    const menuBtn = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", function() {
+            navLinks.classList.toggle("open");
+        });
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("open");
+            });
+        });
+    }
+
+    const progressBar = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", function() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar && docHeight > 0) {
+            progressBar.style.width = ((scrollTop / docHeight) * 100) + "%";
+        }
+        if (backToTop) {
+            if (scrollTop > 400) backToTop.classList.add("visible");
+            else backToTop.classList.remove("visible");
+        }
+    }, { passive: true });
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    const cursor = document.querySelector(".custom-cursor");
+    if (cursor && window.matchMedia("(pointer:fine)").matches) {
+        document.addEventListener("mousemove", function(e) {
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
+        });
+
+        document.querySelectorAll("a, button").forEach(function(el) {
+            el.addEventListener("mouseenter", () => cursor.classList.add("big"));
+            el.addEventListener("mouseleave", () => cursor.classList.remove("big"));
+        });
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectItems = document.querySelectorAll(".project-item");
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener("click", function() {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+
+            const filterValue = this.getAttribute("data-filter");
+            projectItems.forEach(item => {
+                if (filterValue === "all" || item.getAttribute("data-category") === filterValue) {
+                    item.style.display = item.classList.contains("spotlight-card") ? "grid" : "flex";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>
